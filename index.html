@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Elfaraa Mohamed — Portfolio</title>
+  <meta name="description" content="Portfolio professionnel — développeur web / Projets, compétences, témoignages et contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1724; /* dark slate */
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #06b6d4; /* cyan */
+      --glass: rgba(255,255,255,0.04);
+      --text: #e6eef8;
+      --max-width: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#071025);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:40px 16px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{width:100%;max-width:var(--max-width)}
+
+    /* NAV */
+    header{position:sticky;top:18px;z-index:40}
+    .nav{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:14px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);backdrop-filter: blur(6px);}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+    nav a:hover{color:var(--text);background:var(--glass)}
+    .cta{padding:8px 12px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#7c3aed);color:#061018;text-decoration:none;font-weight:600}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:36px}
+    .hero-left{padding:28px}
+    .h-title{font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+    .h-sub{color:var(--muted);margin:0 0 18px}
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:999px;font-weight:600;color:var(--muted);font-size:13px}
+
+    .hero-right{display:flex;align-items:center;justify-content:center}
+    .card{width:100%;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:16px;padding:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .profile-img{width:100%;height:350px;background:linear-gradient(180deg,#0b1220,#071025);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);font: weight 700px; }
+    
+
+    /* ABOUT + STATS */
+    .section{margin-top:34px}
+    .grid-3{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+    .about p{color:var(--muted)}
+    .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .stat{background:var(--card);padding:12px;border-radius:12px;min-width:110px;text-align:center}
+    .stat b{display:block;font-size:20px}
+
+    /* PROJECTS */
+    .projects{margin-top:24px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filters button{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);cursor:pointer}
+    .filters button.active{background:linear-gradient(90deg,var(--accent),#7c3aed);color:#041018;border:none}
+    .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+    .project{background:var(--card);padding:12px;border-radius:12px;min-height:160px;display:flex;flex-direction:column;gap:8px}
+    .project .tags{display:flex;gap:6px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--muted)}
+    .project h4{margin:0}
+
+    /* CONTACT */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:28px}
+    form{display:flex;flex-direction:column;gap:12px}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:8px;color:var(--text)}
+    .btn{padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#7c3aed);border:none;font-weight:700;cursor:pointer}
+
+    /* FOOTER */
+    footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px;padding:20px}
+
+    /* MODAL */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60}
+    .modal .inner{max-width:900px;width:94%;background:var(--card);padding:18px;border-radius:12px}
+
+    /* RESPONSIVE */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid-3{grid-template-columns:1fr}
+      .project-grid{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .project-grid{grid-template-columns:1fr}
+      .nav{padding:10px}
+      body{padding:18px}
+    }
+
+    /* small interactions */
+    a,button{transition:all .18s ease}
+    .sr-only{position:absolute;left:-9999px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">MF</div>
+          <div>
+            <div style="font-weight:700">Nom Prénom</div>
+            <div style="font-size:12px;color:var(--muted)">Développeur full-stack</div>
+          </div>
+        </div>
+        <nav aria-label="Navigation principale">
+          <a href="#about">À propos</a>
+          <a href="#projects">Projets</a>
+          <a href="#contact">Contact</a>
+          <a class="cta" href="#contact">Me contacter</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <h1 class="h-title">Salut, je suis <span style="color:var(--accent)">Elfaraa Mohamed</span>.</h1>
+          <p class="h-sub">Je conçois et développe des applications web performantes et des expériences utilisateurs soignées. J'aide les entreprises à transformer des idées en produits robustes et scalables.</p>
+
+          <div class="skills" aria-hidden>
+            <div class="chip">Flask / Django</div>
+            <div class="chip">Python</div>
+            <div class="chip">PHP</div>
+            <div class="chip">MySQL</div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:12px">
+            <a class="btn" href="#projects">Voir mes projets</a>
+            <a style="padding:10px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);text-decoration:none;color:var(--muted)" href="cv de el faraa mohamed 2025.pdf">Télécharger CV</a>
+          </div>
+
+          <div class="stats" aria-hidden>
+            <div class="stat"><b>2+</b><small>années d'expérience</small></div>
+            <div class="stat"><b>9+</b><small>projets</small></div>
+            <div class="stat"><b>12</b><small>entreprises clientes</small></div>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+  <div class="card" role="region" aria-label="Photo de profil">
+    <a href="images/profile.jpg" target="_blank" title="Voir la photo de profil">
+      <div class="profile-img" style="background-image:url('moi1.png');background-size:cover;background-position:center;border-radius:5px;"></div>
+    </a>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <div style="color:var(--muted)">Basé à: Tanger, Maroc</div>
+      <div style="display:flex;gap:8px">
+        <a href="https://github.com/simohamed20" aria-label="GitHub" title="GitHub" style="color:var(--muted);text-decoration:none">GH</a>
+        <a href="https://www.linkedin.com/in/mohamed-elfaraa-9b7270306" aria-label="LinkedIn" title="LinkedIn" style="color:var(--muted);text-decoration:none">in</a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+      </section>
+
+      <section id="about" class="section grid-3">
+        <div class="about">
+          <h3>À propos</h3>
+          <p>Je suis un développeur full-stack passionné par la création d'applications performantes et faciles à maintenir. J'aime travailler sur des architectures claires, l'automatisation des workflows, et l'optimisation des performances.</p>
+
+          <h4 style="margin-top:16px">Compétences techniques</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <div class="tag">HTML</div>
+            <div class="tag">CSS</div>
+            <div class="tag">JavaScript</div>
+            <div class="tag">Python</div>
+            <div class="tag">C</div>
+            <div class="tag">Java</div>
+          </div>
+        </div>
+
+        <aside>
+          <h4>Ce que je propose</h4>
+          <ul style="color:var(--muted);padding-left:18px">
+            <li>Développement front-end & back-end</li>
+            <li>Migration d'applications</li>
+            <li>Intégration continue / Déploiement</li>
+          </ul>
+
+          <h4 style="margin-top:12px">Téléchargements</h4>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <a class="tag" href="cv de el faraa mohamed 2025.pdf">CV (PDF)</a>
+            <a class="tag" href="#">Portfolio (PDF)</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects" class="section projects">
+        <h3>Projets</h3>
+        <div class="filters" role="tablist" aria-label="Filtrer les projets">
+          <button class="filter active" data-filter="all">Tous</button>
+          <button class="filter" data-filter="web">Web</button>
+          <button class="filter" data-filter="mobile">Mobile</button>
+          <button class="filter" data-filter="data">Data</button>
+        </div>
+
+        <div class="project-grid" id="projectsList">
+          <!-- Project items injected by JS for demo -->
+        </div>
+      </section>
+
+      <!-- Modal for project details -->
+      <div class="modal" id="modal">
+        <div class="inner" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <button id="closeModal" style="float:right;background:transparent;border:none;color:var(--muted);font-weight:700">✕</button>
+          <h3 id="modal-title">Titre du projet</h3>
+          <p id="modal-desc" style="color:var(--muted)">Description détaillée...</p>
+          <div id="modal-links" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <section id="contact" class="section contact">
+        <div>
+          <h3>Contact</h3>
+          <p style="color:var(--muted)">Envoyez-moi un message — je réponds en général sous 48h.</p>
+
+          <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
+            <input type="text" name="name" placeholder="Votre nom" required />
+            <input type="email" name="email" placeholder="Votre email" required />
+            <input type="text" name="subject" placeholder="Sujet" />
+            <textarea name="message" rows="6" placeholder="Votre message" required></textarea>
+            <button class="btn" type="submit">Envoyer</button>
+          </form>
+        </div>
+
+        <aside>
+          <h4>Infos</h4>
+          <p style="color:var(--muted)">Email: <a href="elfaraa.mo@gmail.com">elfaraa.mo@gmail.com</a></p>
+          <p style="color:var(--muted)">Téléphone: +212 7 74 31 47</p>
+
+          <h4 style="margin-top:12px">Réseaux</h4>
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <a class="tag" href="https://github.com/simohamed20https://github.com/simohamed20">GitHub</a>
+            <a class="tag" href="www.linkedin.com/in/mohamed-elfaraa-9b7270306">LinkedIn</a>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Elfaraa Mohamed — Tous droits réservés.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Populate current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Demo dataset of projects (replace with your real projects)
+    const projects = [
+      {id:1,title:'Plateforme de réservation',type:'web',tags:['php'],short:'App web pour réservations',desc:'location des maisons pour les etudiants',links:[{label:'Voir',url:'https://github.com/simohamed20/location_maison_pour_etudiant.git'}]},
+      {id:2,title:'application de marquage de abscence',type:'web',tags:['python'],short:'Application pour le remarequage de abscence (face id)',desc:'App web',links:[{url:'https://github.com/simohamed20/application-de-marquage-de-abscence-.git'}]},
+      //{id:3,title:'Dashboard analytique',type:'data',tags:['Python','Dash'],short:'Dashboard BI',desc:'Visualisations et rapports pour KPIs',links:[{label:'Demo',url:'#'}]},
+      //{id:4,title:'Site vitrine entreprise',type:'web',tags:['HTML','CSS','JS'],short:'Site statique pour PME',desc:'Site responsive, SEO-friendly',links:[{label:'Live',url:'#'}]},
+      //{id:5,title:'Automatisation ETL',type:'data',tags:['Python'],short:'Pipeline ETL',desc:'Pipeline pour centraliser données',links:[{label:'Docs',url:'#'}]},
+      //{id:6,title:'Plugin gestion stock',type:'web',tags:['PHP','MySQL'],short:'Plugin back-office',desc:'Module de gestion des stocks et inventaires',links:[{label:'Repo',url:'#'}]}
+    ];
+
+    const projectsList = document.getElementById('projectsList');
+
+    function renderProjects(filter='all'){
+      projectsList.innerHTML='';
+      const filtered = projects.filter(p => filter==='all' ? true : p.type===filter);
+      filtered.forEach(p => {
+        const el = document.createElement('article');
+        el.className='project';
+        el.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <h4>${p.title}</h4>
+            <small style="color:var(--muted)">${p.type.toUpperCase()}</small>
+          </div>
+          <p style="color:var(--muted);margin:0">${p.short}</p>
+          <div class="tags" style="margin-top:auto">
+            ${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <button class="btn" onclick="openModal(${p.id})">Détails</button>
+            <a style="font-size:13px;color:var(--muted);text-decoration:none" href="#">Code</a>
+          </div>
+        `;
+        projectsList.appendChild(el);
+      });
+    }
+
+    // Filters
+    document.querySelectorAll('.filter').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.getAttribute('data-filter');
+        renderProjects(f);
+      })
+    });
+
+    // Modal
+    const modal = document.getElementById('modal');
+    function openModal(id){
+      const p = projects.find(x=>x.id===id);
+      if(!p) return;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.desc;
+      const links = document.getElementById('modal-links');
+      links.innerHTML = p.links.map(l=>`<a class='tag' href='${l.url}' style='margin-right:8px'>${l.label}</a>`).join('');
+      modal.style.display='flex';
+    }
+    document.getElementById('closeModal').addEventListener('click',()=>{modal.style.display='none'});
+    modal.addEventListener('click',e=>{if(e.target===modal) modal.style.display='none'});
+
+    // Init
+    renderProjects();
+
+    // Contact form: simple UX enhancement
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', e=>{
+      // Basic client-side UX: show message and let Formspree send
+      const btn = contactForm.querySelector('button[type="submit"]');
+      btn.disabled=true; btn.textContent='Envoi...';
+      // Let the form submit normally (action -> Formspree). To handle AJAX, replace with fetch.
+    });
+
+    // Accessibility: keyboard shortcut to focus contact (press C)
+    window.addEventListener('keydown', e=>{ if(e.key.toLowerCase()==='c' && !e.metaKey && !e.ctrlKey){ document.querySelector('input[name="name"]').focus(); }});
+  </script>
+</body>
+</html>
